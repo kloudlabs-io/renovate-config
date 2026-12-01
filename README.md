@@ -18,7 +18,16 @@ Extend it from a repository's `renovate.json`:
 
 Only policy shared by every repository: base presets, labels, vulnerability
 alerts, lock file maintenance and the automerge rule for dev-only minor and
-patch updates.
+patch updates. Also, for supply-chain safety (KL-18):
+
+- **Action digests:** `helpers:pinGitHubActionDigests` pins every GitHub
+  Action to a commit SHA, with the tag in a comment, and keeps both current
+- **Frozen pre-commit hooks:** the pre-commit manager, off by default in
+  Renovate, is on, so hooks frozen with `pre-commit autoupdate --freeze` get
+  update PRs
+- **Cooldown:** a release must be 3 days old before Renovate proposes it,
+  so a compromised release has time to be found and pulled. Vulnerability
+  fixes skip the wait, and so do KloudLabs' own modules and workflows.
 
 Rules specific to one repository, such as base branches, grouping or version
 pins that must stay in step with another repo, stay in that repository.

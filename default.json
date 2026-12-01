@@ -1,9 +1,13 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "description": "KloudLabs shared Renovate policy. Repo-specific rules belong in each repo's renovate.json.",
-  "extends": ["config:recommended", ":dependencyDashboard"],
+  "extends": ["config:recommended", ":dependencyDashboard", "helpers:pinGitHubActionDigests"],
   "labels": ["dependencies"],
   "osvVulnerabilityAlerts": true,
+  "minimumReleaseAge": "3 days",
+  "pre-commit": {
+    "enabled": true
+  },
   "lockFileMaintenance": {
     "enabled": true,
     "schedule": ["before 6am on monday"]
@@ -14,6 +18,11 @@
       "matchDepTypes": ["devDependencies"],
       "matchUpdateTypes": ["minor", "patch"],
       "automerge": true
+    },
+    {
+      "description": "Our own modules and shared workflows need no cooldown",
+      "matchPackageNames": ["kloudlabs-io/**", "github.com/kloudlabs-io/**"],
+      "minimumReleaseAge": null
     }
   ]
 }
